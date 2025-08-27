@@ -1,0 +1,205 @@
+<html>
+
+<head>
+    <title>TC Simple Initiative Tracker</title>
+
+    <link href="//cdnjs.cloudflare.com/ajax/libs/bulma/0.9.3/css/bulma.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Bulma 0.9.3 -->
+
+    <!-- NavBar Menu -->
+    <nav class="navbar" role="navigation" aria-label="main navigation">
+        <div class="navbar-menu">
+            <div class="navbar-start">
+                <a class="navbar-item">
+                    Initiative Tracker
+                </a>
+
+                <a class="navbar-item" onClick="setup()">
+                    Setup
+                </a>
+                <a class="navbar-item" href="https://tangentialcold.com">
+                    Tangential Cold Studios
+                </a>
+            </div>
+        </div>
+    </nav><!-- /NavBar Menu -->
+
+    <div class="modal" id="vanity">
+        <div class="modal-background"></div>
+        <div class="modal-card">
+
+        </div>
+    </div><!-- /vanity -->
+
+
+
+
+    <!-- Modal setupdiv -->
+    <div class="modal" id="setupdiv">
+        <div class="modal-background"></div>
+        <div class="modal-card">
+            <div class="modal-card-body">
+                <div class="field is-small is-grouped">
+                    <button class="button" onClick="process_characters()">Submit Characters</button>
+                </div>
+                <div id="enterform">
+                </div>
+                <div class="field is-small is-grouped">
+                    <button class="button" onClick="process_characters()">Submit Characters</button>
+                </div>
+            </div><!-- /modal-card-body -->
+        </div><!-- /modal-card -->
+        <button class="modal-close is-large" aria-label="close" onClick="toggle_modal('#setupdiv')"></button>
+    </div><!-- /setupdiv -->
+
+
+
+
+    <div class="columns" id="main">
+        <div class="column is-one-third">
+            <article class="panel is-info">
+                <p class="panel-heading" id="round">Turn Tracker: Round 1</p>
+                <button class="button is-success" onClick="next_turn()">Next Turn</button>
+                <div id="init_list">
+                    <nav class="level">
+                        <div class="level-item has-text-center">
+                            <div>
+                                <p class="heading">Round</p>
+                                <p class="title">1</p>
+                            </div>
+                        </div>
+                        <div class="level-item has-text-center">
+                            <div>
+                                <p class="heading">Name</p>
+                                <p class="title">Sage Schwind</p>
+                            </div>
+                        </div>
+                        <div class="level-item has-text-center">
+                            <div>
+                                <p class="heading">Initiative</p>
+                                <p class="title">15</p>
+                            </div>
+                        </div>
+                    </nav>
+                    <nav class="level">
+                        <div class="level-item has-text-center">
+                            <div>
+                                <p class="heading">Round</p>
+                                <p class="title">1</p>
+                            </div>
+                        </div>
+                        <div class="level-item has-text-center">
+                            <div>
+                                <p class="heading">Name</p>
+                                <p class="title">Kurt Schwind</p>
+                            </div>
+                        </div>
+                        <div class="level-item has-text-center">
+                            <div>
+                                <p class="heading">Initiative</p>
+                                <p class="title">14</p>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+
+            </article>
+        </div>
+        <div class="column is-one-third" id="npc_col1">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-title">
+                        NPC : Sage Schwind
+                    </div>
+                </div>
+                <div class="card-content">
+                    <nav class="level">
+                        <div class="level-left">
+                            <p class="subtitle">
+                                <strong>HP</strong>
+                            </p>
+                        </div>
+                        <div class="level-right">
+                            <div class="field has-addons">
+                                <p class="control">
+                                    <input class="input" type="text" placeholder="45" size="4" value="45">
+                                </p>
+                            </div>
+                        </div>
+
+                    </nav>
+                    <div class="card-footer">
+                        <div class="card-footer-item">
+                            <button class="button is-success">+10</button>
+                            <button class="button is-success">+1</button>
+                            <button class="button is-warning">-10</button>
+                            <button class="button is-warning">-1</button>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- /card -->
+
+            <div class="card">
+                <div class="card-content">
+                    <nav class="level">
+                        <div class="level-left">
+                            <p class="subtitle">
+                                <strong>Anna</strong>
+                            </p>
+                        </div>
+                        <div class="level-right">
+                            <div class="field has-addons">
+                                <p class="control">
+                                    <input class="input" type="text" value="545" size="4">
+                                </p>
+                            </div>
+                        </div>
+
+                    </nav>
+                    <div class="content">
+                        <button class="button">+10</button>
+                        <button class="button">+1</button>
+                        <button class="button">-10</button>
+                        <button class="button">-1</button>
+                    </div>
+                </div>
+            </div><!-- /card -->
+
+        </div><!-- 2nd Col -->
+        <div class="column" id="npc_col2">
+
+            <div class="card">
+                <div class="card-content">
+                    <nav class="level">
+                        <div class="level-left">
+                            <p class="subtitle">
+                                <strong>Kurt Schwind</strong>
+                            </p>
+                        </div>
+                        <div class="level-right">
+                            <div class="field has-addons">
+                                <p class="control">
+                                    <input class="input" type="text" value="215" size="4">
+                                </p>
+                            </div>
+                        </div>
+
+                    </nav>
+                    <div class="content">
+                        <button class="button">+10</button>
+                        <button class="button">+1</button>
+                        <button class="button">-10</button>
+                        <button class="button">-1</button>
+                    </div>
+                </div>
+            </div><!-- /card -->
+        </div>
+    </div>
+</body>
+<script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="app.js"></script>
+
+</html>
